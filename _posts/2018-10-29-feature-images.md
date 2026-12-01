@@ -46,6 +46,16 @@ Here you have two images side by side, but you can set more and set the amount p
 
 {% include aligner.html images="portfolio/cabin.png,portfolio/cake.png,portfolio/circus.png" column=3 %}
 
+Set `link=true` to make each image a link that opens the full-size image in a new tab:
+
+{% highlight ruby %}
+{% raw %}
+{% include aligner.html images="portfolio/cabin.png,portfolio/cake.png" link=true %}
+{% endraw %}
+{% endhighlight %}
+
+{% include aligner.html images="portfolio/cabin.png,portfolio/cake.png" link=true %}
+
 it also works with only one images, it is made to display it smaller than normally.
 However you can just use the Markdown way of doing it to get the image normal sized and centered.
 
