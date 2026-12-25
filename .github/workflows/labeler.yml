@@ -1,9 +1,10 @@
 name: "Labeler"
+
 on:
   issues:
     types: [opened, edited]
   pull_request:
-    types: [opened, synchronize]
+    types: [opened, synchronize, edited]
 
 jobs:
   triage:
@@ -13,13 +14,16 @@ jobs:
       issues: write
     runs-on: ubuntu-latest
     steps:
-    - uses: github/issue-labeler@v3.4
-      with:
-        repo-token: ${{ github.token }}
-        configuration-path: .github/issue-labeler.yml
-        enable-versioned-regex: 0
-    - if: ${{ github.event_name == 'pull_request' }}
-      uses: actions/labeler@v6
-      with:
-        repo-token: ${{ github.token }}
-        configuration-path: .github/labeler.yml
+      - name: Label issues and PRs by text
+        uses: github/issue-labeler@v3.5
+        with:
+          repo-token: ${{ github.token }}
+          configuration-path: .github/issue-labeler.yml
+          enable-versioned-regex: 0
+
+      - name: Label PRs by changed files
+        if: ${{ github.event_name == 'pull_request' }}
+        uses: actions/labeler@v7
+        with:
+          repo-token: ${{ github.token }}
+          configuration-path: .github/labeler.yml
