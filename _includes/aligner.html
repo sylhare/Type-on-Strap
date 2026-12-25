@@ -10,9 +10,15 @@
 <figure class="row">
     {% for image in images %}
     <div class="column">
+        {% if include.link == true or include.link == "true" %}
+        <a href="{{ image | prepend: 'assets/img/' | relative_url }}" target="_blank" rel="noopener">
+        {% endif %}
         <img {% if images.size== 1 %}class="single" {% endif %}
              src="{{ image | prepend: 'assets/img/' | relative_url }}"
              alt="{{ image | prepend: '/' | split: '/' | last }}">
+        {% if include.link == true or include.link == "true" %}
+        </a>
+        {% endif %}
     </div>
     {% endfor %}
     {% if include.caption %}
